@@ -1,0 +1,10 @@
+packages:
+  - 'web'
+  - '.'
+onlyBuiltDependencies:
+  - esbuild
+allowBuilds:
+  esbuild: true
+  sharp: true
+minimumReleaseAgeExclude:
+  - '@ledgerhq/device-management-kit@1.6.0'

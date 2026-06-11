@@ -1,0 +1,28 @@
+services:
+  speculos:
+    image: ghcr.io/ledgerhq/speculos:latest
+    ports:
+      - "40000:40000"
+      - "41000:41000"
+      - "5000:5000"
+    volumes:
+      - ./apps:/speculos/apps:ro
+      - ./automation.json:/speculos/automation.json:ro
+      - ./patched_seproxyhal.py:/speculos/speculos/mcu/seproxyhal.py:ro
+    command:
+      - "./apps/eth_nanos2.elf"
+      - "--model"
+      - "nanosp"
+      - "--display"
+      - "headless"
+      - "--verbose"
+      - "--automation"
+      - "file:/speculos/automation.json"
+      - "--seed"
+      - "test test test test test test test test test test test junk"
+      - "--apdu-port"
+      - "40000"
+      - "--vnc-port"
+      - "41000"
+      - "--api-port"
+      - "5000"
